@@ -1,0 +1,93 @@
+/* 클래스명으로 쓰는 반복되는 스타일만 모아서 작성 */
+
+:root {
+    
+}
+
+.flex-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.btn-basic {
+    width: 100%;
+    max-width: 120px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    color: #555;
+    padding: 13px 5px;
+    font-weight: 500;
+    gap: 10px;
+}
+
+/* 초기화 버튼 */
+.btn-reset::before {
+    content:"";
+    position: relative;
+    width: 14px;
+    height: 14px;
+    background: url('/public_html/images/icons/reset_icon.svg') no-repeat center center / cover;
+    transition: 0.2s;
+}
+
+.btn-dark {
+    width: 100%;
+    max-width: 120px;
+    background: var(--color-sub2);
+    color: #fff;
+    padding: 13px 5px;
+    font-weight: 500;
+}
+
+.btn-crimson {
+    width: 100%;
+    max-width: 120px;
+    background: var(--color-detail2);
+    color: #fff;
+    padding: 13px 5px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    width: 100%;
+    background: var(--color-main);
+    color: #fff;
+    padding: 13px 5px;
+    font-weight: 500;
+}
+
+.btn-sm {
+    width: 100%;
+    max-width: 90px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    color: var(--color-sub2);
+    padding: 2px 5px;
+    font-weight: 500;
+    gap: 10px;
+    font-size: 15px;
+}
+
+.btn-plus {
+    border: 1px solid var(--color-border);
+    background: #fff;
+    width: 40px;
+    height: 40px;
+}
+
+.btn-plus::before {
+    content:"";
+    position: relative;
+    width: 20px;
+    height: 20px;
+    background: url('/public_html/images/icons/plus_icon.svg') no-repeat center center / cover;
+    transition: 0.2s;
+}

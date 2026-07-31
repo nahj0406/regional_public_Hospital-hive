@@ -1,0 +1,153 @@
+
+/* 관리자페이지 등 사이트 모든 페이지가 공유하는 값만 작성 */
+
+:root {
+    --color-text: #101720;
+    --color-main: #018ace;
+	--color-detail1: #2BA590;
+	--color-detail2: #DC4566;
+	--color-detail3: #6179CF;
+    --color-border: #DDDDDD;
+    --color-txt-sub: #555555;
+	--color-sub1: #DD6601;
+    --color-sub2: #3D4754;
+    --color-excel: #207245;
+
+    --bg-layer-gray: #F6F7FB;
+
+
+	/* 페이지 기본너비 */
+	--index-maxWidth: 1600px;
+	--SCDream: 'SCDream','돋움','굴림',arial,sans-serif;
+    --pretendard: 'Pretendard', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+    line-height: 1.4;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+
+    /* 
+        기본 폰트 사이즈 16px * 0.62.5 = 10px 
+
+        1rem=10px; 이걸로 한번에 폰트 반응형 적용.
+    */
+    font-size: 62.5%; 
+}
+
+body {
+	font-size: 16px;
+	color: var(--color-text);
+	margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    font-family: var(--pretendard);
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {font: inherit;}
+
+p, h1, h2, h3, h4, h5, h6, b, strong, a, span {
+	letter-spacing: -5%;
+}
+
+p, h1, h2, h3, h4, h5, h6 {overflow-wrap: break-word;}
+
+b, strong {font-weight: bolder;}
+
+#root, #__next {isolation: isolate;}
+
+small {font-size: 80%;}
+
+code,kbd,samp, pre {
+	font-family:
+		ui-monospace,
+		SFMono-Regular,
+		Consolas,
+		'Liberation Mono',
+		Menlo,
+		monospace; /* 1 */
+	font-size: 1em; /* 2 */
+}
+
+sub, sup {
+	font-size: 75%; line-height: 0;
+	position: relative; vertical-align: baseline;
+}
+
+sub {bottom: -0.25em;}
+
+sup {top: -0.5em;}
+
+a {
+    text-decoration: none;
+    background-color: transparent;
+}
+
+button, input, optgroup,
+select, textarea {
+	font-family: inherit; /* 1 */
+	font-size: 100%; /* 1 */
+	line-height: 1.15; /* 1 */
+	margin: 0; /* 2 */
+}
+
+button,[type='button'],[type='reset'],[type='submit'] {
+	-webkit-appearance: button;
+}
+
+legend {padding: 0;}
+
+[type='search'] {
+	-webkit-appearance: textfield; /* 1 */
+	outline-offset: -2px; /* 2 */
+}
+
+progress {vertical-align: baseline;}
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+	height: auto;
+}
+
+::-webkit-search-decoration {
+	-webkit-appearance: none;
+}
+
+::-webkit-file-upload-button {
+	-webkit-appearance: button; /* 1 */
+	font: inherit; /* 2 */
+}
+
+summary {display: list-item;}
+ul,ol {list-style: none;}
+table {border-color: currentcolor;}
+
+
+@media (max-width: 991px) {
+	html {
+		font-size: 56.25%; /* 9px */
+	}
+}
+
+@media (max-width: 768px) {
+	html {
+		font-size: 50%; /* 8px */
+	}
+}
+
+@media (max-width: 680px) {
+	html {
+		font-size: 43.75%; /* 7px */
+	}
+}
