@@ -1,19 +1,29 @@
 
-/* 관리자페이지 등 사이트 모든 페이지가 공유하는 값만 작성 */
+/* 
+관리자페이지 등 사이트 모든 페이지가 공유하는 값만 작성.
+초기화값, 기본 고정값(페이지 규격, 서브페이지 레이아웃 등)만 작성하고 css 공통 스타일링은
+styles.css에 작성. (button, badge, text, select 등의 공용 스타일은 전부 styles.css)
+게시판 리스트. 상세페이지, 댓글, 쓰기 폼, pagenation은 전부 board.css
+*/
 
 :root {
-    --color-text: #101720;
-    --color-main: #018ace;
-	--color-detail1: #2BA590;
+   --color-main: #018ace;
+   --color-sub1: #DD6601;
+   --color-sub2: #3D4754;
+
+   --color-detail1: #2BA590;
 	--color-detail2: #DC4566;
 	--color-detail3: #6179CF;
-    --color-border: #DDDDDD;
-    --color-txt-sub: #555555;
-	--color-sub1: #DD6601;
-    --color-sub2: #3D4754;
-    --color-excel: #207245;
+	--color-detail4: #2763b9;
+   --color-detail5: #7b7d89;
 
-    --bg-layer-gray: #F6F7FB;
+   --color-text: #101720;
+   --color-txt-sub: #555555;
+
+   --color-border: #DDDDDD;
+   --color-excel: #207245;
+
+   --bg-layer-gray: #F6F7FB;
 
 
 	/* 페이지 기본너비 */
