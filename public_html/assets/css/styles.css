@@ -116,6 +116,7 @@ tab이나 swiper도 반복되는 스타일이라면 여기에 작성.
     border: 1px solid var(--color-border);
     background: #fff;
     width: 40px;
+    min-width: 40px;
     height: 40px;
 }
 
@@ -230,6 +231,41 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     100% {top: 110%; opacity: 1;}
 }
 
+/* select로 link 이동시 */
+.select-link {
+    position: relative;
+    min-width: 260px;
+    display: flex;
+}
+
+.select-link::before {
+    content:'';
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 7px;
+    background: url('/images/icons/arrow_icon_t1.svg') no-repeat center center / cover;
+    transition: all 0.2s;
+}
+
+.select-link select {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    padding: 15px 20px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    font-size: max(14px, 1.6rem);
+}
+
+.select-link:has(select:focus-visible)::before {
+    transform: rotate(180deg);
+} 
+
 
 /* select 스타일 end */
 
@@ -320,6 +356,7 @@ label.checkbox-basic input[type=radio]:checked + .icon-action::before {
    white-space: nowrap;
    width: fit-content;
    background: var(--color-txt-sub);
+   text-align: center;
 }
 
 /* 사전공고 */
@@ -332,13 +369,15 @@ label.checkbox-basic input[type=radio]:checked + .icon-action::before {
 .badge.region {
    background: var(--color-detail4);
    border-radius: 100px;
+   min-width: 60px;
+   padding: 3px 10px;
 }
 
 /* 진행중 */
 .badge.ongoing {background: var(--color-detail4);}
 
 /* 완료 */
-.badge.ongoing {background: var(--color-txt-sub2);}
+.badge.complete {background: var(--color-txt-sub2);}
 
 
 /* 게시물 뱃지 스타일 end */
