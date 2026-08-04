@@ -4,28 +4,41 @@
     min-height: 200dvh;
 }
 
+
+/* 베너 섹션 */
 .hero {
     position: relative;
+    display: flex;
     width: 100%;
     min-height: 760px;
     padding: 5rem 0 8rem;
     background: url('/images/main_bg.png') no-repeat center center / cover;
-}
-
-.hero > .item_img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
+    overflow: hidden;
 }
 
 .hero > .container {
-    position: relative; z-index: 2;
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 8rem;
     justify-content: flex-end;
     align-items: center;
+}
+
+.hero > .container > * {
+    position: relative;
+    z-index: 2;
+}
+
+
+.hero .item_img {
+    position: absolute;
+    width: min(50%, 790px);
+    top: 2%;
+    right: -5%;
+    z-index: 1;
+    transform: translateY(0);
+    animation: img-moving 1s infinite alternate;
 }
 
 
@@ -51,7 +64,158 @@
     font-weight: 800;
 }
 
+.hero .item_top .search_box {
+    position: relative;
+    width: 100%; max-width: 540px;
+    box-shadow: 0 10px 15px 0 rgba(0,0,0,0.1);
+    border-radius: 20px;
+}
+
+.hero .search_box > input {
+    position: relative;
+    border: 2px solid #fff;
+    width: 100%; 
+    background: rgba(255,255,255,0.8);
+    border-radius: inherit;
+    padding: max(20px, 3rem) 20px;
+    z-index: 1;
+    font-size: clamp(16px, 2.4rem, 24px);
+    font-weight: 500;
+    color: var(--color-txt-sub);
+    transition: border-color 0.2s, background-color 0.3s;
+}
+
+.hero .search_box > input::placeholder {
+    font-weight: 500;
+    color: var(--color-txt-sub);
+}
+
+.hero .search_box > input:focus-visible {
+    outline: none;
+    border-color: var(--color-main);
+    background: #fff;
+}
+
+.hero .search_box .sch_btn {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.hero .item_bottom {width: 100%;}
+
+.hero .item_bottom .link_box {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.14fr 1.14fr;
+    box-shadow: 0 10px 15px 0 rgba(0,0,0,0.1);
+    background: rgba(255,255,255,0.8);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.hero .link_box > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(25px, 3.2rem, 32px) 10px;
+    gap: 2.8rem;
+    font-size: 27px;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+@media (min-width: 651px) {
+    .hero .slogun .br_mb {
+        display: none;
+    }
+}
+
+@media (min-width: 992px) {
+    .hero .link_box > a:hover {
+        background: #fff;
+        font-weight: 600;
+    }
+
+    @keyframes img-moving {
+        0% {transform: translateY(0)}
+        100% {transform: translateY(1%)}
+    }
+}
+
 
 @media (max-width: 1430px) {
-    .main {}
+    .hero .link_box > a {
+        gap: 15px;
+        font-size: 18px;
+    }
+    .hero .link_box > a img {height: 30px;}
 }
+
+@media (max-width: 991px) {
+    .main {padding-top: 0;}
+    .hero {
+        padding-top: var(--header-height);
+        min-height: 50dvh; height: 100dvh;
+    }
+
+    .hero .item_img {
+        bottom: unset;
+        right: 0;
+        top: 0;
+        width: 100%;
+        max-width: clamp(250px, 51%, 490px);
+    }
+
+    .hero .item_bottom .link_box {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .hero .item_bottom .link_box > a:nth-child(-n+3) {width: 33.33%;}
+    .hero .item_bottom .link_box > a:nth-child(n+4):nth-child(-n+5) {
+        width: 50%;
+    }
+
+    .hero .link_box > a img {
+        transition: all 0.3s;
+        will-change: transform;
+    }
+
+    /* click */
+    .hero .link_box > a:active {background: rgba(255,255,255,0.9);}
+    .hero .link_box > a:active img {
+        transform: translateY(-10%);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {padding-bottom: 30px;}
+    .hero > .container {gap: 30px; justify-content: center;}
+    .hero .item_img {opacity: 0.5;}
+    .hero .item_top .search_box {max-width: 100%;}
+}
+
+@media (max-width: 650px) {
+    .hero .item_top .slogun {font-size: max(18px, 5.5vw);}
+    .hero .item_top .slogun strong {font-size: max(25px, 1.5em);}
+
+    .hero .link_box > a {
+        gap: 10px;
+        flex-direction: column;
+        padding: 20px 10px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero .link_box > a {
+        font-size: 14px;
+    }
+}
+
+/* 베너 섹션 end */
