@@ -5,13 +5,13 @@
     const $innerMenus = document.querySelectorAll('.header .inner-menu');
     const $menu_btn = document.querySelector('.header .menu-btn');
 
-    $outerMenu.addEventListener('mouseenter', ()=> {
+    /* $outerMenu.addEventListener('mouseenter', ()=> {
         $hdMenu.classList.add('open');
     });
 
     $outerMenu.addEventListener('mouseleave', ()=> {
         $hdMenu.classList.remove('open');
-    });
+    }); */
 
     $menu_btn.addEventListener('click', ()=> {
         $hdMenu.classList.toggle('open');
