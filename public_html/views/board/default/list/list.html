@@ -4,47 +4,271 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>베이직 게시판 리스트</title>
+    <link rel="preload" href="/assets/fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/SCDream/S-CoreDream-1Thin.woff2" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/assets/fonts/SCDream/S-CoreDream-2ExtraLight.woff2" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/assets/fonts/SCDream/S-CoreDream-3Light.woff2" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/assets/fonts/SCDream/S-CoreDream-4Regular.woff2" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/assets/fonts/SCDream/S-CoreDream-5Medium.woff2" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/assets/fonts/SCDream/S-CoreDream-6Bold.woff2" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/assets/fonts/SCDream/S-CoreDream-7ExtraBold.woff2" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/assets/fonts/SCDream/S-CoreDream-8Heavy.woff2" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="/assets/fonts/SCDream/S-CoreDream-9Black.woff2" as="font" type="font/woff" crossorigin>
     <link rel="stylesheet" href="/assets/css/global.css">
+    <link rel="stylesheet" href="/assets/css/layout.css">
     <link rel="stylesheet" href="/assets/fonts/fonts.css">
     <link rel="stylesheet" href="/assets/css/styles.css">
-    <link rel="stylesheet" href="/assets/css/main.css">
-    <link rel="stylesheet" href="/assets/css/layout.css">
+    <link rel="stylesheet" href="/assets/css/board.css">
 </head>
 <body>
     <div class="sub-wrapper">
         <div class="subpage-banner">
-            <h2 class="page-title">전산도움센터</h2>
+            <h2 class="page-title">공지사항</h2>
         </div>
         <section class="container">
             
-            <nav class="sub-sidebar">
+            <nav class="sidebar">
                 <div class="sidebar-title">
-                    
+                    <h4>알림마당</h4>
                 </div>
-            </nav>
-        
-            <section class="container sub-container">
-            <nav class="sub-navi">
-                <a class="home" href="/">
-                    <img src="/images/icons/home_icon.svg" alt="홈 아이콘">
-                </a>
-                <ul class="dote-list">
-                    <li>
-                        <a href="#">회원병원지원</a>
-                    </li>
-        
-                    <li>
-                        <a href="#">전산도움센터</a>
-                    </li>
-        
+                <ul class="bar_list">
                     <li class="active">
-                        <a href="#">전산도움센터</a>
+                        <a href="#" class="item">
+                            <span>공지사항</span>
+                            <i class="arrow_icon"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="item">
+                            <span>입찰정보</span>
+                            <i class="arrow_icon"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <div class="item">
+                            <span>언론보도</span>
+                            <i class="arrow_icon"></i>
+                        </div>
+
+                        <ul class="inner">
+                            <li>
+                                <a href="#" class="item">
+                                    <span>채용정보</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="item">
+                                    <span>채용정보</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="item">
+                                    <span>채용정보</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#" class="item">
+                            <span>입찰정보</span>
+                            <i class="arrow_icon"></i>
+                        </a>
                     </li>
                 </ul>
             </nav>
-        
-            </section>
+            
+            <div class="container container-sub">
+                <nav class="sub-navibar">
+                    <a class="home" href="/">
+                        <img src="/images/icons/home_icon.svg" alt="홈 아이콘">
+                    </a>
+                    <ul class="dote-list">
+                        <li>
+                            <a href="#">알림마당</a>
+                        </li>
+            
+                        <li class="active">
+                            <a href="#">공지사항</a>
+                        </li>
+                    </ul>
+                </nav>
+                <section class="container">
+                    <form action="" class="board-search-form">
+                        
+                    </form>
+
+                    <div class="board-layer">
+                        <div class="status">
+                            <p class="total-count">
+                                총 <b>70</b> 건 <small>(1/8페이지)</small>
+                            </p>
+
+                            <div class="ui-select select-basic" data-placeholder="선택하세요">
+                                <select name="type">
+                                    <option value="" selected>선택하세요</option>
+                                    <option value="1">타입1</option>
+                                    <option value="2">타입2</option>
+                                    <option value="3">타입3</option>
+                                    <option value="4" disabled>타입4</option>
+                                </select>
+
+                                <button type="button" class="ui-select-btn"></button>
+
+                                <ul class="ui-select-list"></ul>
+                            </div>
+
+                        </div>
+
+                        <table class="board-list-basic">
+                            <thead>
+                                <tr>
+                                    <th class="col-num">번호</th>
+                                    <th class="col-title">제목</th>
+                                    <th class="col-name">작성자</th>
+                                    <th class="col-date">작성일</th>
+                                    <th class="col-view">조회수</th>
+                                    <th class="col-download">첨부파일</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td class="col-num">70</td>
+                                    <td class="col-title">
+                                        <div class="title-box">
+                                            <span class="badge">새 글</span>
+                                            <a href="#" class="ellipsis">
+                                                전국 공공보건의료기관 약물이상반응 관리 심포지엄 및 전국 약제부서장회의 개최 홍보
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td class="col-name">연합회</td>
+                                    <td class="col-date">2026-06-15</td>
+                                    <td class="col-view">42</td>
+                                    <td class="col-download">
+                                        <a href="#">
+                                            <img src="/images/icons/download_icon.svg" alt="다운로드 아이콘">
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-num">70</td>
+                                    <td class="col-title">
+                                        <div class="title-box">
+                                            <span class="badge">새 글</span>
+                                            <a href="#" class="ellipsis">
+                                                전국 공공보건의료기관 약물이상반응 관리 심포지엄 및 전국 약제부서장회의 개최 홍보
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td class="col-name">연합회</td>
+                                    <td class="col-date">2026-06-15</td>
+                                    <td class="col-view">42</td>
+                                    <td class="col-download">
+                                        <a href="#">
+                                            <img src="/images/icons/download_icon.svg" alt="다운로드 아이콘">
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-num">70</td>
+                                    <td class="col-title">
+                                        <div class="title-box">
+                                            <span class="badge">새 글</span>
+                                            <a href="#" class="ellipsis">
+                                                전국 공공보건의료기관 약물이상반응 관리 심포지엄 및 전국 약제부서장회의 개최 홍보
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td class="col-name">연합회</td>
+                                    <td class="col-date">2026-06-15</td>
+                                    <td class="col-view">42</td>
+                                    <td class="col-download">
+                                        <a href="#">
+                                            <img src="/images/icons/download_icon.svg" alt="다운로드 아이콘">
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-num">70</td>
+                                    <td class="col-title">
+                                        <div class="title-box">
+                                            <span class="badge">새 글</span>
+                                            <a href="#" class="ellipsis">
+                                                전국 공공보건의료기관 약물이상반응 관리 심포지엄 및 전국 약제부서장회의 개최 홍보
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td class="col-name">연합회</td>
+                                    <td class="col-date">2026-06-15</td>
+                                    <td class="col-view">42</td>
+                                    <td class="col-download">
+                                        <a href="#">
+                                            <img src="/images/icons/download_icon.svg" alt="다운로드 아이콘">
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-num">70</td>
+                                    <td class="col-title">
+                                        <div class="title-box">
+                                            <span class="badge">새 글</span>
+                                            <a href="#" class="ellipsis">
+                                                전국 공공보건의료기관 약물이상반응 관리 심포지엄 및 전국 약제부서장회의 개최 홍보
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td class="col-name">연합회</td>
+                                    <td class="col-date">2026-06-15</td>
+                                    <td class="col-view">42</td>
+                                    <td class="col-download">
+                                        <a href="#">
+                                            <img src="/images/icons/download_icon.svg" alt="다운로드 아이콘">
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <div class="pagination">
+                        <div class="btn_box">
+                            <button type="button" class="first_btn disabled">
+                                <img src="/images/icons/prev_arrow_duble.svg" alt="시작페이지 버튼">
+                            </button>
+                            <button type="button" class="prev">
+                                <img src="/images/icons/prev_arrow.svg" alt="이전 버튼">
+                            </button>
+                        </div>
+
+                        <div class="nums">
+                            <!-- 현재페이지 표시 class: to -->
+                            <a href="#" class="to">1</a>
+                            <a href="#">2</a>
+                            <a href="#">3</a>
+                            <a href="#">4</a>
+                            <a href="#">5</a>
+                        </div>
+
+                        <div class="btn_box">
+                            <button type="button" class="next">
+                                <img src="/images/icons/next_arrow.svg" alt="다음 버튼">
+                            </button>
+                            <button type="button" class="last_btn">
+                                <img src="/images/icons/next_arrow_duble.svg" alt="끝페이지 버튼">
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
         </section>
     </div>
+
+    <script src="/assets/js/frontend.js"></script>
 </body>
 </html>

@@ -4,393 +4,259 @@
 그 외에 게시판 내용을 출력하는 메인페이지의 위젯 형식 리스트도 전부 여기 작성.
 */
 
-/* 메인페이지 공지사항 리스트 */
-.widget_notice .board {
+.board-layer {
+    margin-top: 25px;
+    padding-left: 20px;
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    border-top: 2px solid var(--color-text);
 }
 
-.widget_notice .board > li {
+.board-layer .status {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.board-layer .status .total-count {
+    color: var(--color-txt-sub2);
+    font-size: max(16px, 2rem);
+    font-weight: 500;
+    line-height: 1;
+}
+.board-layer .status .total-count b {color: var(--color-main);}
+.board-layer .status .total-count small {font-size: 0.75em;}
+
+@media (max-width: 1250px) {
+    .board-layer {
+        margin-top: 20px;
+        padding-left: 0;
+    }   
+}
+
+@media (max-width: 400px) {
+    .board-layer .status {
+        flex-direction: column;
+        flex-wrap: unset;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .board-layer .status .ui-select {
+        min-width: unset;
+        width: 100%;
+    }
+}
+
+
+/* 
+    board-basic 
+
+    적용: 공지사항
+*/
+
+/* list */
+.board-list-basic {
+    width: 100%;
+    border-top: 1px solid var(--color-border);
+}
+.board-list-basic th {
+    padding: 18px 0;
+    background: #F8F9FC;
+    font-size: 16px;
+    line-height: 1;
+    font-weight: 500;
+}
+
+.board-list-basic th.col-num {width: 100px;}
+/* .board-list-basic th.col-title {width: 100%;} */
+.board-list-basic :is(th.col-name, th.col-date) {width: 150px;}
+.board-list-basic :is(th.col-view, th.col-download) {width: 80px;}
+
+.board-list-basic tr {
     border-bottom: 1px solid var(--color-border);
 }
 
-.widget_notice .board .content-box {
-    padding: 24px 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-
-    transition: background-color 0.15s;
-}
-
-.widget_notice .board .content-box p.content {
-    font-size: max(18px, 2.2rem);
-    font-weight: 500;
-    -webkit-line-clamp: 1;
-    white-space: nowrap;
-}
-
-.widget_notice .board .content-box time {
-    color: var(--color-txt-sub);
-    font-size: max(14px, 1.7rem);
-}
-
-
-/* 최상단 리스트 스타일*/
-.widget_notice .board .content-box.first {
-    padding: 20px 0;
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-}
-
-.widget_notice .content-box.first time {
-    min-width: 75px;
-    width: 75px; height: 75px;
-    border-radius: 10px;
-    background: var(--color-main);
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    font-size: max(20px, 2.5rem);
-    font-weight: 600;
-    line-height: 1;
-}
-
-.widget_notice .content-box.first time small {
-    font-size: 13px;
-    font-weight: 300;
-}
-
-.widget_notice .content-box.first .unit {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    flex: 1;
-}
-
-.widget_notice .content-box.first .title {
-    font-size: max(20px, 2.4rem);
-    font-weight: 600;
+.board-list-basic :is(th, td) {
+    text-align: center;
     line-height: 1.3;
-    -webkit-line-clamp: 1;
 }
 
-.widget_notice .content-box.first p.content {
-    white-space: unset;
+.board-list-basic tr td {
+    color: var(--color-board-txt);
+    font-size: 15px; line-height: 1;
+    padding: 23px 5px;
+}
+.board-list-basic td.col-title {
+    vertical-align: auto;
+    text-align: left;
+}
+.board-list-basic td.col-title a {
+    font-size: 17px;
+    color: var(--color-text);
+    width: 100%;
     -webkit-line-clamp: 2;
+    line-height: 1.3;
 }
 
-.widget_notice .content-box.first a {
-    color: var(--color-txt-sub);
-    font-size: max(16px, 1.7rem);
+.board-list-basic td.col-title .title-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.board-list-basic td.col-title a:hover {
     text-decoration: underline;
 }
 
-@media (min-width: 992px) {
-    .widget_notice .content-box.first a:hover {
-        color: var(--color-text);
-        font-weight: 600;
-    }
+.board-list-basic td.col-download a {
+    display: block;
+    margin: 0 auto;
+    width: fit-content;
+}
 
-    .widget_notice .board .content-box:hover {
-        background: var(--bg-layer-gray);
-    }
+@media (max-width: 1250px) {
+    .board-layer {
+        margin-top: 20px;
+        padding-left: 0;
+    }    
 }
 
 @media (max-width: 991px) {
-    .widget_notice .content-box.first a:active {
-        color: var(--color-text);
-        font-weight: 600;
-    }
-
-    .widget_notice .board .content-box:active {
-        background: var(--bg-layer-gray);
-    }
+    .board-list-basic :is(th.col-name, th.col-date) {width: 130px;}
+    .board-list-basic thead {display: none;}
 }
 
 
-/* 메인페이지 공지사항 리스트 end */
-
-
-
-/* 메인페이지 입찰정보 리스트 */
-
-.board.card {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: minmax(230px, auto);
-    gap: 20px;
-}
-
-.board.card > li {width: 100%; height: 100%;}
-
-.board.card .content {
-    padding: 20px;
-    border-radius: 20px;
-    border: 1px solid var(--color-border);
-    width: inherit;
-    height: 100%;
-    background: #fff;
-    display: flex;
-    gap: 10px;
-    flex-direction: column;
-    transition: all 0.3s;
-}
-.board.card .content.prior {--content-color: var(--color-detail1);}
-.board.card .content.bid {--content-color: var(--color-detail2);}
-
-.board.card .content p.title {
-    font-size: max(18px, 2.2rem);
-    font-weight: 500;
-    line-height: 1.3;
-    margin-bottom: auto;
-    -webkit-line-clamp: 2;
-}
-
-.board.card .content time {
-    color: var(--color-txt-sub);
-    font-size: max(14px, 1.7rem);
-}
-
-@media (min-width: 992px) {
-    .board.card .content:hover {background: var(--content-color) !important;}
-    .board.card .content:hover .badge {
-        background: #fff !important;
-        color: var(--content-color) !important;
-    }
-    .board.card .content:hover p.title {color: #fff;}
-    .board.card .content:hover time {color: #fff;}
-}
-
+/* 게시판 반응형 */
 @media (max-width: 991px) {
-    .board.card .content:active {background: var(--content-color) !important;}
-    .board.card .content:active .badge {
-        background: #fff !important;
-        color: var(--content-color) !important;
+    .board-list-basic tr {
+        position: relative;
+        display: flex; gap: 5px;
+        flex-wrap: wrap;
+        padding: 20px 15px 20px 50px;
     }
-    .board.card .content:active p.title {color: #fff;}
-    .board.card .content:active time {color: #fff;}
-}
 
+    .board-list-basic tr td {padding: 0;}
 
-@media (max-width: 650px) {
-    .board.card {
-        grid-template-columns: 1fr;
-        grid-auto-rows: minmax(150px, auto);
+    .board-list-basic td.col-num {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        left: 10px;
     }
-    .board.card .content {
-        padding: 15px;
-    }
-}
 
-
-/* 메인페이지 입찰정보 리스트 end */
-
-
-
-
-/* 메인페이지 지방의료원 현황 리스트 */
-
-.widget_region {
-    border-radius: 20px;
-    box-shadow: 0 10px 15px 0 rgba(0,0,0,0.1);
-    background: #fff;
-    padding: 10px 30px;
-    padding-right: 15px;
-}
-
-.widget_region .board {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    padding-right: 10px;
-    overflow-y: auto;
-    height: 350px;
-}
-
-.widget_region .board > li {
-    border-bottom: 1px solid var(--color-border);
-}
-
-.widget_region .board .content-box {
-    padding: 20px 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-
-    transition: background-color 0.15s;
-}
-
-.widget_region .board .unit {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.widget_region .board .content-box p.content {
-    font-size: max(18px, 2rem);
-    font-weight: 600;
-    -webkit-line-clamp: 1;
-    white-space: nowrap;
-}
-
-.widget_region .board .content-box .txt-address {
-    position: relative;
-    font-size: max(14px, 1.5rem);
-    color: var(--color-txt-sub);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.widget_region .board .content-box .txt-address::before {
-    content:'';
-    width: 12px; height: 14px;
-    background: url('/images/icons/marker_icon.svg') no-repeat center center / cover;
-}
-
-.widget_region .board .content-box .btn {
-    min-width: 90px;
-}
-
-@media (max-width: 1430px) {
-    .widget_region .board .unit {flex-wrap: wrap;}
-    .widget_region .board .content-box .txt-address {
-        width: 100%;
-        -webkit-line-clamp: 2;
-    }
-}
-
-@media (max-width: 991px) {
-    .widget_region .board {
-        height: 400px;
-    }
-    .widget_region .board .content-box {
-        flex-direction: column;
-        align-items: start;
-    }
-    .widget_region .board .content-box .btn {
-        align-self: flex-end;
-    }
-}
-
-@media (max-width: 650px) {
-    .widget_region .board .unit {
-        width: 100%;
-        flex-wrap: unset;
+    .board-list-basic tr td.col-title {width: 100%; margin-bottom: 5px;}
+    .board-list-basic tr td.col-title a {-webkit-line-clamp: 1;}
+    .board-list-basic tr td.col-title .title-box {
+        display: flex;
         flex-direction: column;
         align-items: flex-start;
     }
+    .board-list-basic td.col-view {display: none;}
 
-    .widget_region .board .content-box p.content {width: 100%;}
+    .board-list-basic :is(td.col-name, td.col-date, td.col-download) {
+        width: fit-content;
+        margin-left: 5px;
+    }
+
 }
 
 
-/* 메인페이지 지방의료원 현황 리스트 end */
+/* board-basic end */
 
 
 
-/* 메인페이지 연합회 리스트 start */
-/* 위쪽에 입찰정보 리스트 스타일을 일부 공유함 */
+/* pagination */
 
-.widget_event .board.card .content {
-    background: #F6F7FB ;
-}
-
-.widget_event .board.card .content.ongoing .badge.ongoing {
-    background: var(--color-detail3);
-}
-
-.widget_event .board.card .content.ongoing {--content-color: var(--color-detail3);}
-.widget_event .board.card .content.complete {--content-color: var(--color-txt-sub2);}
-
-
-/* 메인페이지 연합회 리스트 end */
-
-
-
-/* 메인페이지 언론보도,보건의료 리스트 */
-.board.gallery {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+.pagination {
+    margin: 25px auto 0;
+    width: fit-content;
+    display: flex;
+    align-items: center;
     gap: 20px;
 }
 
-.board.gallery .item {
-    border-radius: 20px;
-    overflow: hidden;
+.pagination .btn_box {
     display: flex;
-    flex-direction: column;
 }
 
-.board.gallery .item > a {
-    width: 100%;
-    display: block;
-    aspect-ratio: 4/2.3064;
-}
-
-.board.gallery .item > a img {
-    width: 100%;
-    max-width: 100%;
-    object-fit: cover;
-}
-
-.board.gallery .item .content_box {
+.pagination .btn_box > button {
     background: #fff;
-    padding: 30px 20px;
-    height: 100%;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    cursor: pointer;
 }
 
-.board.gallery .item .content_box .title {
-    font-size: max(18px, 2rem);
-    line-height: 1.3;
-    font-weight: 600;
-    -webkit-line-clamp: 1;
+/* 첫페이지, 이전 버튼 */
+.pagination .btn_box .first_btn {
+    border-radius: 10px 0 0 10px;
+    border-right: none;
 }
 
-.board.gallery .item .content_box .content {
-    font-size: max(16px, 1.7rem);
-    line-height: 1.3;
-    font-weight: 500;
-    -webkit-line-clamp: 2;
-    color: var(--color-txt-sub);
+.pagination .btn_box .prev {
+    border-radius: 0 10px 10px 0;
 }
 
-.board.gallery .item .content_box time {
-    color: var(--color-txt-sub);
-    font-size: max(14px, 1.7rem);
+/* 마지막 페이지, 다음 버튼 */
+.pagination .btn_box .next {
+    border-radius: 10px 0 0 10px;
 }
 
-.board.gallery.health .item .content_box {
-    background: #F9F9F9;
+.pagination .btn_box .last_btn {
+    border-radius: 0 10px 10px 0;
+    border-left: none;
 }
 
-@media (max-width: 1230px) {
-    .board.gallery {
-        grid-template-columns: repeat(2, 1fr);
+
+.pagination .btn_box > button.disabled {
+    
+}
+
+
+.pagination .nums {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.pagination .nums a {
+    font-size: max(15px, 1.6rem);
+    color: var(--color-board-txt);
+    line-height: 1;
+    text-align: center;
+}
+
+.pagination .nums a.to {
+    width: 40px; height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-sub2);
+    color: #fff;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    .pagination {flex-wrap: wrap; justify-content: center;}
+    .pagination .nums {
+        width: 100%; order: 1;
+        justify-content: center;
     }
-}
-
-@media (max-width: 500px) {
-    .board.gallery {
-        grid-template-columns: 1fr;
+    .pagination .btn_box {
+        width: fit-content
     }
 
-    /* 더미 임시 삭제 */
-    .board.gallery .item:nth-child(n+3):nth-child(-n+4) {
-        display: none;
-    }
-
+    .pagination .btn_box:nth-of-type(1) {order: 2;}
+    .pagination .btn_box:nth-of-type(3) {order: 3;}
 }
 
 
-
-/* 메인페이지 언론보도,보건의료 리스트 end */
+/* pagination end */
