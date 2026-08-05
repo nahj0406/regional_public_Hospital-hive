@@ -1,51 +1,79 @@
+
+
+// header event
 (function () {
-    const $hdMenu = document.querySelector('.header .hd-menu');
-    const $outerMenu = document.querySelector('.header .outer-menu');
-    const $outerItems = Array.from($outerMenu.children);
-    const $innerMenus = document.querySelectorAll('.header .inner-menu');
-    const $menu_btn = document.querySelector('.header .menu-btn');
+    const $header = document.querySelector('#header');
 
-    /* $outerMenu.addEventListener('mouseenter', ()=> {
-        $hdMenu.classList.add('open');
-    });
+    if($header) {
+        const $hdTop = $header.querySelector('.hd-top');
+        
+        const $hdMenu = $header.querySelector('.hd-menu');
+        const $outerMenu = $header.querySelector('.outer-menu');
+        const $outerItems = Array.from($outerMenu.children);
+        const $innerMenus = $header.querySelectorAll('.inner-menu');
+        const $menu_btn = $header.querySelector('.menu-btn');
 
-    $outerMenu.addEventListener('mouseleave', ()=> {
-        $hdMenu.classList.remove('open');
-    }); */
+        
+        /* 헤더 스크롤할 y값 */
+        let topBarH = $hdTop.offsetHeight;
+        $header.style.setProperty('--hd-top-H',`${topBarH}`);
+        
+        
+        const headerScroll_handler = ()=> {
+            let lastScrollY = window.scrollY;
 
-    $menu_btn.addEventListener('click', ()=> {
-        $hdMenu.classList.toggle('open');
-    })
+            window.addEventListener('scroll', ()=> {
+                const currentScrollY = window.scrollY;
 
-    $outerItems.forEach(($li, index) => {
-        if (index === 0) {
-            $li.classList.add('show');
-        } else {
-            $li.classList.remove('show');
+                if(currentScrollY > lastScrollY && currentScrollY > 0) {
+                $header.classList.add('scroll');
+                } else {
+                    $header.classList.remove('scroll');
+                }
+
+                lastScrollY = currentScrollY;
+            })
+
+            $menu_btn.addEventListener('click', ()=> {
+                $hdMenu.classList.toggle('open');
+            });
         }
 
-        $li.addEventListener('click', (e) => {
-            const target = e.currentTarget;
-            const isOpen = target.classList.contains('show');
+        /* 모바일에서 outer menu 클릭시 innermenu show */
+        const Menu_handler = () => {
+            $outerItems.forEach(($li, index) => {
+                if (index === 0) {
+                    $li.classList.add('show');
+                } else {
+                    $li.classList.remove('show');
+                }
 
-            // 1. 모든 아이템의 show 클래스를 일단 다 지움
-            $outerItems.forEach((item) => item.classList.remove('show'));
+                $li.addEventListener('click', (e) => {
+                    const target = e.currentTarget;
+                    const isOpen = target.classList.contains('show');
 
-            // 2. 이미 열려있던 걸 누른 게 아니라면, 해당 아이템만 열어줌
-            if (!isOpen) {
-                target.classList.add('show');
-            }
-        });
-    });
+                    // 1. 모든 아이템의 show 클래스를 일단 다 지움
+                    $outerItems.forEach((item) => item.classList.remove('show'));
+
+                    // 2. 이미 열려있던 걸 누른 게 아니라면, 해당 아이템만 열어줌
+                    if (!isOpen) {
+                        target.classList.add('show');
+                    }
+                });
+            });
+        }
+
+        headerScroll_handler();
+        Menu_handler();
+    
+    }
 
 })();
 
 
 
 
-
-
-// selec 같은 작은 ui 컴포넌트에 적용하는 건 여기 작성
+// select 같은 작은 ui 컴포넌트에 적용하는 건 여기 작성
 (function () {
     class CustomSelect {
         static init() {

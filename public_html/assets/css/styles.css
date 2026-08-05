@@ -12,6 +12,12 @@ tab이나 swiper도 반복되는 스타일이라면 여기에 작성.
 }
 
 
+.disabled {
+    background: var(--color-board-txt) !important;
+    cursor: no-drop !important;
+}
+
+
 /* 텍스트 스타일 */
 
 /* ...처리 텍스트 */
@@ -107,17 +113,21 @@ tab이나 swiper도 반복되는 스타일이라면 여기에 작성.
     color: var(--color-sub2);
     padding: 2px 5px;
     font-weight: 500;
-    gap: 10px;
+    gap: 4px;
     font-size: 15px;
     border-radius: 5px;
+    transition: all 0.2s;
 }
 
 .btn-plus {
+    --hover-color: var(--color-main);
     border: 1px solid var(--color-border);
     background: #fff;
     width: 40px;
     min-width: 40px;
     height: 40px;
+    transition: all 0.2s;
+    will-change: transform;
 }
 
 .btn-plus::before {
@@ -128,6 +138,75 @@ tab이나 swiper도 반복되는 스타일이라면 여기에 작성.
     background: url('/images/icons/plus_icon.svg') no-repeat center center / cover;
     transition: 0.2s;
 }
+
+.btn.login::before {
+    content:"";
+    position: relative;
+    width: 18px;
+    height: 18px;
+    background: url('/images/icons/login_icon.svg') no-repeat center center / cover;
+    transition: 0.2s;
+}
+
+.btn.logout::before {
+    content:"";
+    position: relative;
+    width: 20px;
+    height: 20px;
+    background: url('/images/icons/exit_icon.svg') no-repeat center center / cover;
+    transition: 0.2s;
+}
+
+.btn.pw::before {
+    content:"";
+    position: relative;
+    width: 14px;
+    height: 17px;
+    background: url('/images/icons/user_icon.svg') no-repeat center center / cover;
+    transition: 0.2s;
+}
+
+
+@media (min-width: 992px) {
+    .btn-plus:hover {
+        background-color: var(--hover-color);
+        border-color: var(--hover-color);
+        transform: rotate(90deg);
+    }
+    .btn-plus:hover::before {
+        filter: unset;
+        background: url('/images/icons/plus_icon_white.svg') no-repeat center center / cover !important;
+    }
+    .btn-sm:hover {
+        border-color: var(--color-main);
+        background-color: var(--color-main);
+        color: #fff;
+    }
+    .btn-sm:hover::before {
+        filter: brightness(10);
+    }
+}
+
+@media (max-width: 991px) {
+    .btn-plus:active {
+        background-color: var(--hover-color);
+        border-color: var(--hover-color);
+        transform: rotate(90deg);
+    }
+    .btn-plus:active::before {
+        filter: unset;
+        background: url('/images/icons/plus_icon_white.svg') no-repeat center center / cover !important;
+    }
+    .btn-sm:active {
+        border-color: var(--color-main);
+        background-color: var(--color-main);
+        color: #fff;
+    }
+    .btn-sm:active::before {
+        filter: brightness(10);
+    }
+}
+
 
 
 /* 버튼 스타일 end*/
@@ -189,11 +268,24 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     border: 1px solid var(--color-border);
     border-radius: 5px;
 }
+
+.ui-select::before {
+    content:'';
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%) rotate(180deg);
+    width: 12px;
+    height: 7px;
+    background: url('/images/icons/arrow_icon_t1.svg') no-repeat center center / cover;
+    transition: all 0.2s;
+}
+
 .ui-select select {display:none;}
 .ui-select-list {
-    position:absolute;
+    position: absolute;
     top:100%; left:0;
-    width:100%; display:none; 
+    width:100%; display:none;
     background: #fff;
     border-radius: 10px;
     box-shadow: 0 5px 10px -3px rgba(0, 0, 0, 0.1);
@@ -210,12 +302,14 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 .ui-select .ui-select-btn {
     width: 100%;
+    font-size: 15px;
     background: inherit;
     border: none;
     text-align: left;
     padding: 15px 20px;
     border-radius: inherit;
     cursor: pointer;
+    color: var(--color-txt-sub);
 }
 
 
@@ -230,6 +324,14 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     0% {top: 100%; opacity: 0;}
     100% {top: 110%; opacity: 1;}
 }
+
+.select-basic {min-width: 160px;}
+.select-basic .ui-select-btn {
+    padding: 11px 20px;
+}
+
+
+
 
 /* select로 link 이동시 */
 .select-link {
@@ -378,6 +480,10 @@ label.checkbox-basic input[type=radio]:checked + .icon-action::before {
 
 /* 완료 */
 .badge.complete {background: var(--color-txt-sub2);}
+
+
+/* board 관련 */
+.badge.new {background-color: var(--color-sub2);}
 
 
 /* 게시물 뱃지 스타일 end */
